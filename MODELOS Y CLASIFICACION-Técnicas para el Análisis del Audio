@@ -1,0 +1,52 @@
+#%%
+import ffmpeg
+# Realizar el sampleo de MP3 a WAV
+#ffmpeg.input('AnalisisTextos.mp3').output('audioSampleado.wav').run()
+import soundfile as sf
+import matplotlib.pyplot as plt
+from IPython.display import display,Audio
+import numpy as np
+archivo,sr=sf.read('audioSambleado.wav')
+#PUNTO 4 --------------------------------------------------------------
+# 1 señal segmentada
+print(archivo[2:30])
+# 2 largo del vector
+print('Largo del array: ',len(archivo))
+# 3 Frecuencia de muestreo
+print('frecuencia de muestreo : ',sr)
+# 4 duracion del vector
+#la duracion de realiza dividiendo el largo de la muestra por la frecuencia
+print('duracion del audio: ',len(archivo)/sr)
+
+#PUNTO 5---------------------------------------------------------------
+#imprimir la señal sonora
+plt.plot(archivo)
+plt.show()
+#PUNTO 6---------------------------------------------------------------
+print("Escuchar el audio original : ")
+display(Audio(archivo,rate=sr))
+#PUNTO 7--------------------------------------------------------------
+#modificar la frecuencia de muestreo para que dure mas tiempo
+
+# Para que dure menos tiempo (sonido rapido y agudo):
+display(Audio(archivo, rate=96000))
+
+# Para que dure mas tiempo (sonido lento y grave):
+display(Audio(archivo, rate=24000))
+#Punto 8--------------------------------------------------------------
+#para poder bajar la calidad del audio requerimos 2 pasos:
+
+#Bajamos a 8 bits multiplicando por 127 y redondeando a enteros (np.int8).
+audio_8bits_array = (archivo * 127).astype(np.int8)
+
+# 2. Lo volvemos a pasar a decimal (Float) para que lo entienda el reproductor, pero la pérdida de calidad ya quedó fija
+#Volvemos a dividir por 127.0 para regresar a la escala decimal (-1.0 a 1.0).
+# Es obligatorio para que la función Audio() lo pueda reproducir sin romperse.
+audio_8bits = audio_8bits_array / 127.0
+
+
+print("Escuchar el audio en baja calidad (8 bits):")
+display(Audio(audio_8bits, rate=sr))
+
+
+#%%
